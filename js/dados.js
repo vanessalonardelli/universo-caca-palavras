@@ -53,5 +53,65 @@ const MAGS = [
     { t: 'Profissões', w: ['Médico','Professor','Bombeiro','Advogado','Engenheiro','Cozinheiro','Piloto','Dentista','Arquiteto','Jornalista','Veterinário','Costureira'] },
     { t: 'Festa junina', w: ['Quadrilha','Fogueira','Quentão','Paçoca','Pamonha','Canjica','Bandeirinha','Arraial','Sanfona','Chapéu','Curau','Pescaria'] },
     { t: 'Clima de Natal', w: ['Presente','Papai Noel','Rena','Pinheiro','Estrela','Trenó','Panetone','Ceia','Guirlanda','Pisca-pisca','Rabanada','Amigo secreto'] }
+  ]},
+    { id: 'crepusculo', colecao: 'Saga Crepúsculo', n: 5, title: 'Crepúsculo', color: '#B3203A', ink: '#FFFFFF', pages: [
+    { t: 'Personagens', w: ['Bella','Edward','Charlie','Renée','Jacob','Alice','Jasper','Rosalie','Emmett','Carlisle','Esme','Billy'] },
+    { t: 'Os Cullen e seus dons', w: ['Médico','Vegetariano','Imortal','Palidez','Olhos dourados','Telepatia','Visões','Força','Velocidade','Mansão','Família','Piano'] },
+    { t: 'A cidade de Forks', w: ['Forks','Chuva','Neblina','Floresta','Escola','Delegacia','Lanchonete','Caminhonete','Península','Musgo','Nublado','Pinheiros'] },
+    { t: 'Na escola', w: ['Biologia','Laboratório','Microscópio','Refeitório','Ginásio','Vôlei','Matrícula','Armário','Professor','Caderno','Corredor','Prova'] },
+    { t: 'Segredos de vampiro', w: ['Sangue','Veneno','Sede','Caçada','Clã','Nômade','Pele','Diamante','Gelado','Mármore','Eternidade','Instinto'] },
+    { t: 'A partida de beisebol', w: ['Beisebol','Tempestade','Trovão','Clareira','Taco','Bola','Arremesso','James','Victoria','Laurent','Rastreador','Ameaça'] },
+    { t: 'Fuga para Phoenix', w: ['Phoenix','Arizona','Hotel','Aeroporto','Estúdio de balé','Telefonema','Armadilha','Espelho','Mordida','Hospital','Fuga','Esconderijo'] },
+    { t: 'O leão e o cordeiro', w: ['Clareira','Flores','Sol','Brilho','Segredo','Confissão','Leão','Cordeiro','Destino','Amor','Perigo','Coração'] },
+    { t: 'Baile de formatura', w: ['Baile','Formatura','Vestido','Gesso','Dança','Terno','Convite','Música','Fotografia','Salão','Valsa','Promessa'] },
+    { t: 'Lendas quileutes', w: ['La Push','Quileute','Praia','Lenda','Tratado','Fronteira','Os Frios','Lobos','Fogueira','Reserva','Tribo','Ancestrais'] }
+  ]},
+  { id: 'lua-nova', colecao: 'Saga Crepúsculo', n: 6, title: 'Lua Nova', color: '#3F5277', ink: '#FFFFFF', pages: [
+    { t: 'Personagens', w: ['Bella','Edward','Jacob','Charlie','Alice','Jasper','Sam','Paul','Embry','Quil','Jared','Emily'] },
+    { t: 'Aniversário de dezoito anos', w: ['Aniversário','Presente','Bolo','Papel','Corte','Sangue','Festa','Velas','Câmera','Álbum','Ingressos','Embrulho'] },
+    { t: 'A despedida', w: ['Floresta','Adeus','Promessa','Partida','Vazio','Silêncio','Saudade','Pesadelo','Grito','Escuridão','Solidão','Ausência'] },
+    { t: 'Oficina de motos', w: ['Motocicleta','Garagem','Oficina','Peças','Ferramenta','Capacete','Acelerador','Embreagem','Freio','Trilha','Adrenalina','Gasolina'] },
+    { t: 'A matilha', w: ['Lobisomem','Matilha','Alfa','Transformação','Pelo','Uivo','Febre','Calor','Patrulha','Tatuagem','Quileute','Território'] },
+    { t: 'Salto do penhasco', w: ['Penhasco','Mergulho','Oceano','Ondas','Correnteza','Afogamento','Resgate','Água','Frio','Voz','Rochas','Maré'] },
+    { t: 'Corrida até a Itália', w: ['Itália','Volterra','Torre','Relógio','Praça','São Marcos','Capa vermelha','Fonte','Multidão','Sol','Avião','Pressa'] },
+    { t: 'Os Volturi', w: ['Volturi','Aro','Caius','Marcus','Jane','Alec','Felix','Demetri','Heidi','Trono','Guarda','Lei'] },
+    { t: 'Victoria à espreita', w: ['Victoria','Laurent','Vingança','Caçada','Clareira','Ruiva','Rastro','Lobos','Emboscada','Fuga','Perseguição','Perigo'] },
+    { t: 'A volta para casa', w: ['Reencontro','Perdão','Votação','Família','Imortalidade','Escolha','Janela','Tratado','Ameaça','Castigo','Abraço','Verdade'] }
+  ]},
+  { id: 'eclipse', colecao: 'Saga Crepúsculo', n: 7, title: 'Eclipse', color: '#6E3A93', ink: '#FFFFFF', pages: [
+    { t: 'Personagens', w: ['Bella','Edward','Jacob','Charlie','Alice','Jasper','Rosalie','Emmett','Seth','Leah','Riley','Victoria'] },
+    { t: 'Exército de recém-criados', w: ['Recém-criado','Exército','Seattle','Desaparecidos','Ataques','Notícias','Força','Descontrole','Sede','Riley','Treinamento','Batalha'] },
+    { t: 'O passado de Jasper', w: ['Jasper','Guerra','Cicatrizes','Texas','Soldado','Maria','Major','Estratégia','Combate','Peter','Charlotte','Território'] },
+    { t: 'A história de Rosalie', w: ['Rosalie','Rochester','Noivo','Casamento','Vingança','Beleza','Rosas','Bebê','Emmett','Urso','Montanhas','Desejo'] },
+    { t: 'Lendas da tribo', w: ['Fogueira','Conselho','Lendas','Taha Aki','Espírito','Terceira esposa','Sacrifício','Guerreiros','Ancestrais','Fria','Lobos','Histórias'] },
+    { t: 'Pedido de casamento', w: ['Anel','Pedido','Casamento','Noivado','Promessa','Aliança','Eternidade','Condição','Faculdade','Dartmouth','Compromisso','Acordo'] },
+    { t: 'Barraca na montanha', w: ['Barraca','Montanha','Nevasca','Frio','Saco de dormir','Calor','Jacob','Beijo','Acampamento','Vento','Neve','Ciúmes'] },
+    { t: 'A grande batalha', w: ['Batalha','Clareira','Treino','Aliança','Lobos','Vampiros','Estratégia','Vitória','Ferido','Fogo','Fumaça','Rastro'] },
+    { t: 'Triângulo amoroso', w: ['Ciúmes','Escolha','Coração','Amizade','Paixão','Beijo','Dúvida','Lágrimas','Sol','Lua','Rivais','Decisão'] },
+    { t: 'Formatura em Forks', w: ['Formatura','Diploma','Beca','Discurso','Festa','Convite','Alice','Visão','Ameaça','Exército','Plano','Celebração'] }
+  ]},
+  { id: 'amanhecer', colecao: 'Saga Crepúsculo', n: 8, title: 'Amanhecer', color: '#D29A2E', ink: '#1A1C2E', pages: [
+    { t: 'Personagens', w: ['Bella','Edward','Jacob','Renesmee','Charlie','Sue','Seth','Leah','Alice','Jasper','Carlisle','Emmett'] },
+    { t: 'O casamento', w: ['Casamento','Noiva','Vestido','Véu','Buquê','Votos','Altar','Convidados','Bolo','Festa','Lua de mel','Brinde'] },
+    { t: 'Ilha Esme', w: ['Ilha','Esme','Rio de Janeiro','Praia','Lancha','Mar','Areia','Xadrez','Penas','Travesseiro','Mergulho','Gustavo'] },
+    { t: 'Uma gravidez inesperada', w: ['Gravidez','Bebê','Barriga','Sangue','Copo','Canudo','Fraqueza','Ossos','Médico','Ultrassom','Rosalie','Proteção'] },
+    { t: 'Nasce Renesmee', w: ['Renesmee','Nessie','Parto','Veneno','Coração','Transformação','Berço','Recém-nascida','Cachos','Medalhão','Carinho','Milagre'] },
+    { t: 'Bella vampira', w: ['Força','Velocidade','Escudo','Sede','Caçada','Puma','Olhos vermelhos','Espelho','Imortal','Beleza','Queda de braço','Chalé'] },
+    { t: 'As testemunhas', w: ['Testemunha','Denali','Tanya','Eleazar','Carmen','Kate','Garrett','Zafrina','Benjamin','Amun','Siobhan','Alistair'] },
+    { t: 'Os dons', w: ['Escudo','Visão','Telepatia','Ilusão','Elementos','Choque','Rastreador','Emoções','Agonia','Sentidos','Vínculos','Toque'] },
+    { t: 'O confronto na neve', w: ['Neve','Clareira','Inverno','Volturi','Irina','Acusação','Criança imortal','Alice','Nahuel','Prova','Trégua','Paz'] },
+    { t: 'Para sempre', w: ['Eternidade','Amor','Família','Promessa','Futuro','Felicidade','Pensamentos','Escudo','Lar','Abraço','Destino','Para sempre'] }
+  ]},
+  { id: 'sol-da-meia-noite', colecao: 'Saga Crepúsculo', n: 9, title: 'Sol da Meia-Noite', color: '#22304F', ink: '#FFFFFF', pages: [
+    { t: 'Pela visão de Edward', w: ['Edward','Pensamentos','Mentes','Silêncio','Curiosidade','Controle','Tentação','Culpa','Monstro','Sede','Proteção','Vozes'] },
+    { t: 'O primeiro dia de aula', w: ['Biologia','Cheiro','Aroma','Fúria','Fuga','Alasca','Denali','Tanya','Ausência','Retorno','Mesa','Laboratório'] },
+    { t: 'O acidente na neve', w: ['Acidente','Van','Gelo','Estacionamento','Tyler','Impacto','Mão','Amassado','Hospital','Mentira','Testemunha','Carlisle'] },
+    { t: 'A mente dos colegas', w: ['Mike','Jessica','Angela','Eric','Tyler','Lauren','Ben','Fofoca','Convite','Baile','Ciúme','Rumor'] },
+    { t: 'Noite em Port Angeles', w: ['Port Angeles','Livraria','Restaurante','Cogumelos','Beco','Perigo','Resgate','Carro','Noite','Conversa','Confissão','Jantar'] },
+    { t: 'Conversas com Alice', w: ['Alice','Visões','Futuro','Amizade','Previsão','Escolhas','Caminhos','Esperança','Aposta','Irmã','Alegria','Mudança'] },
+    { t: 'A família reunida', w: ['Carlisle','Esme','Rosalie','Emmett','Jasper','Alice','Votação','Discussão','Segredo','Risco','Lealdade','Apoio'] },
+    { t: 'Os nômades', w: ['James','Victoria','Laurent','Caçador','Obsessão','Perseguição','Estratégia','Plano','Separação','Isca','Rastreador','Jogo'] },
+    { t: 'Corrida contra o tempo', w: ['Phoenix','Avião','Estúdio de balé','Fogo','Veneno','Escolha','Sangue','Coragem','Medo','Salvação','Hospital','Alívio'] },
+    { t: 'Edward e Bella', w: ['Amor','Destino','Promessa','Clareira','Sol','Brilho','Piano','Canção de ninar','Leão','Cordeiro','Coração','Eternidade'] }
   ]}
 ];

@@ -57,6 +57,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .drawer details[open] summary::after{content:"\2013"}
 .dot{width:16px;height:16px;border-radius:4px;background:var(--c);flex:none}
 .dr-pages .dr-link{padding-left:16px}
+.dr-col{font-size:14px;font-weight:700;color:var(--muted);margin:18px 8px 6px}
 
 /* ---------- Banca (início) ---------- */
 .masthead{padding:14px 0 8px;display:grid;gap:10px}

@@ -1,5 +1,7 @@
 // Telas, menu de temas, seleção das palavras, marca-texto e progresso.
-const SHOWCASE = { cinema: 'PIPOCA', musica: 'SAMBA', series: 'CHAVES', variedades: 'ACAI' };
+const SHOWCASE = { cinema: 'PIPOCA', musica: 'SAMBA', series: 'CHAVES', variedades: 'ACAI', crepusculo: 'MACA', 'lua-nova': 'LOBO', eclipse: 'ANEL', amanhecer: 'BERCO', 'sol-da-meia-noite': 'PIANO' };
+const colecaoDe = m => m.colecao || 'Temas variados';
+const COLECOES = [...new Set(MAGS.map(colecaoDe))];
 const COLORS = [
   { n: 'Amarelo', c: '#FFE14D' }, { n: 'Rosa', c: '#FF7EB6' }, { n: 'Verde', c: '#5EE08A' },
   { n: 'Azul', c: '#5BB8FF' }, { n: 'Laranja', c: '#FF9F43' }, { n: 'Lilás', c: '#B98BFF' }
@@ -33,7 +35,7 @@ function renderDrawer() {
   drawer.innerHTML = `
     <div class="drawer-head"><h2>Temas</h2><button class="x" id="drClose" aria-label="Fechar o menu">×</button></div>
     <button class="dr-link home" data-go="home">Início: todas as revistinhas</button>
-    ${MAGS.map((m, mi) => `
+        ${COLECOES.map(col => `<h3 class="dr-col">${esc(col)}</h3>` + MAGS.map((m, mi) => colecaoDe(m) !== col ? '' : `
       <details ${state.view !== 'home' && state.mi === mi ? 'open' : ''} style="--c:${m.color}">
         <summary><span class="dot"></span>nº ${m.n} ${esc(m.title)}</summary>
         <div class="dr-pages">
@@ -44,7 +46,7 @@ function renderDrawer() {
           }).join('')}
           <button class="dr-link all" data-go="mag:${mi}">Ver a revistinha inteira</button>
         </div>
-      </details>`).join('')}`;
+      </details>`).join('')).join('')}`;
   drawer.querySelector('#drClose').onclick = closeDrawer;
 }
 function openDrawer() {
@@ -71,7 +73,8 @@ drawer.addEventListener('click', e => {
 
 /* ---------- capas ---------- */
 function coverHTML(mi) {
-  const m = MAGS[mi]; const R = makeRng(hashStr('capa' + m.id)); const word = SHOWCASE[m.id];
+  const m = MAGS[mi]; const R = makeRng(hashStr('capa' + m.id));
+  const word = SHOWCASE[m.id] || m.pages[0].w.map(norm).find(w => w.length >= 4 && w.length <= 6) || 'LETRAS';
   let cells = '';
   for (let i = 0; i < 28; i++) {
     const row = Math.floor(i / 7), col = i % 7;
@@ -106,11 +109,11 @@ function renderHome() {
     <h1 class="logo"><span class="l1">Universo</span><span class="l2">Caça-Palavras</span></h1>
     <p class="tagline">Revistinhas de caça-palavras sobre filmes, música, séries e muito mais. Jogue aqui mesmo ou baixe em PDF para imprimir.</p>
   </header>
-  <h2 class="shelf-label">Na banca</h2>
-  <p class="shelf-note">Escolha uma revistinha. Cada uma tem 10 caça-palavras com gabarito.</p>
-  <section class="shelf">
-    ${MAGS.map((m, mi) => `<button class="cover" data-mag="${mi}" aria-label="Abrir ${esc(m.title)}">${coverHTML(mi)}</button>`).join('')}
-  </section>
+  ${COLECOES.map(col => `
+    <h2 class="shelf-label">${esc(col)}</h2>
+    <section class="shelf">
+      ${MAGS.map((m, mi) => colecaoDe(m) !== col ? '' : `<button class="cover" data-mag="${mi}" aria-label="Abrir ${esc(m.title)}">${coverHTML(mi)}</button>`).join('')}
+    </section>`).join('')}
   <section class="how">
     <div><h3>Jogue online</h3><p>Arraste o dedo ou o mouse sobre as letras. Se preferir, toque na primeira e depois na última letra da palavra.</p></div>
     <div><h3>Escolha seu marca-texto</h3><p>Seis cores prontas ou qualquer outra que você quiser. Cada palavra fica com a cor que estava ativa quando você achou.</p></div>
