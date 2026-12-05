@@ -250,7 +250,7 @@ function renderHome() {
 
   <div class="sec-head"><h2 class="sec-title">Como funciona</h2></div>
   <section class="how">
-    <div><h3>Jogue online</h3><p>Arraste o dedo ou o mouse sobre as letras. Se preferir, toque na primeira e depois na última letra da palavra.</p></div>
+    <div><h3>Jogue online</h3><p>Arraste o dedo ou o mouse da primeira até a última letra da palavra. Ela fica marcada só quando está certa.</p></div>
     <div><h3>Escolha seu marca-texto</h3><p>Seis cores prontas ou qualquer outra que você quiser. Cada palavra fica com a cor que estava ativa quando você achou.</p></div>
     <div><h3>Imprima quando quiser</h3><p>Baixe de graça uma página ou a revistinha completa em PDF, com capa e gabarito.</p></div>
   </section>`;
@@ -367,7 +367,7 @@ function renderPlay() {
           <div class="letters" id="letters">${letters}</div>
         </div>
       </div>
-      <p class="tip">${esc(DIFFS[state.diff].hint)}. Arraste sobre a palavra ou toque na primeira e na última letra.</p>
+      <p class="tip">${esc(DIFFS[state.diff].hint)}. Arraste o dedo da primeira até a última letra da palavra.</p>
       <div class="nav-pages">
         <button class="btn ghost" id="prev" ${pi === 0 ? 'disabled style="visibility:hidden"' : ''}>Página anterior</button>
         <button class="btn ghost" id="next" ${pi === m.pages.length - 1 ? 'disabled style="visibility:hidden"' : ''}>Próxima página</button>
@@ -406,7 +406,7 @@ function renderPlay() {
     hls.innerHTML = pz.places.filter(pl => p.found[pl.key]).map(pl =>
       `<line class="hl" stroke="${esc(p.found[pl.key])}" stroke-width="0.78" x1="${pl.c + .5}" y1="${pl.r + .5}" x2="${pl.c + pl.dc * (pl.len - 1) + .5}" y2="${pl.r + pl.dr * (pl.len - 1) + .5}"/>`).join('');
     const ul = app.querySelector('#words');
-    ul.innerHTML = pz.places.map(pl => `<li class="${p.found[pl.key] ? 'found' : ''}" style="--wc:${esc(p.found[pl.key] || 'transparent')}">${esc(pl.display)}</li>`).join('');
+    ul.innerHTML = pz.places.map(pl => `<li data-key="${pl.key}" class="${p.found[pl.key] ? 'found' : ''}" style="--wc:${esc(p.found[pl.key] || 'transparent')}">${esc(pl.display)}</li>`).join('');
     const f = Object.keys(p.found).length;
     app.querySelector('#count').textContent = `${f} de ${pz.places.length} palavras encontradas`;
   }
@@ -432,11 +432,7 @@ function renderPlay() {
     live.setAttribute('stroke', state.color); live.setAttribute('visibility', 'visible');
   }
   const hideLive = () => live.setAttribute('visibility', 'hidden');
-  let drag = null, pending = null;
-  function setPending(c) {
-    app.querySelectorAll('.letters .pending').forEach(s => s.classList.remove('pending'));
-    pending = c; if (c) cellEl(c.r, c.c).classList.add('pending');
-  }
+  let drag = null;
   function tryMatch(a, b) {
     const p = getProg(mi, pi);
     const hit = pz.places.find(pl => {
@@ -446,29 +442,25 @@ function renderPlay() {
     });
     if (hit) {
       p.found[hit.key] = state.color; setProg(mi, pi, p); drawFound();
+      const li = app.querySelector(`#words li[data-key="${hit.key}"]`); if (li) li.classList.add('pop');
       if (Object.keys(p.found).length === pz.places.length && !p.done) {
         p.done = true; setProg(mi, pi, p);
         setTimeout(celebrate, 450);
-      } else toast(`Achou: ${hit.display}`);
-    } else if (Math.max(Math.abs(a.r - b.r), Math.abs(a.c - b.c)) >= 2) toast('Essa não está na lista. Tente de novo.');
+      }
+    }
   }
   inner.addEventListener('pointerdown', e => {
     e.preventDefault(); try { inner.setPointerCapture(e.pointerId); } catch (_) {}
-    const c = cellAt(e); drag = { start: c, end: c, moved: false }; showLive(c, c);
+    const c = cellAt(e); drag = { start: c, end: c, moved: false };
   });
   inner.addEventListener('pointermove', e => {
     if (!drag) return; const end = snap(drag.start, cellAt(e));
     if (end.r !== drag.start.r || end.c !== drag.start.c) drag.moved = true;
-    drag.end = end; showLive(drag.start, end);
+    drag.end = end; if (drag.moved) showLive(drag.start, end);
   });
   const finish = () => {
     if (!drag) return; hideLive();
-    if (!drag.moved) {
-      const c = drag.start;
-      if (pending && (pending.r !== c.r || pending.c !== c.c)) { const end = snap(pending, c); const a = pending; setPending(null); tryMatch(a, end); }
-      else if (pending) setPending(null);
-      else setPending(c);
-    } else { setPending(null); tryMatch(drag.start, drag.end); }
+    if (drag.moved) tryMatch(drag.start, drag.end);
     drag = null;
   };
   inner.addEventListener('pointerup', finish);
