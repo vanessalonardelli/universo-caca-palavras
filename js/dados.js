@@ -510,5 +510,53 @@ const MAGS = [
     { t: 'Música e dança', w: ['Catira','Sussa','Forró','Sertanejo','Moda de viola','Sanfona','Tambor','Seresta','Coral','Banda','Pandeiro','Toada'] },
     { t: 'Símbolos e curiosidades', w: ['Tocantinense','Palmense','Bandeira','Brasão','Azul','Amarelo','Branco','Sol','Caçula','Norte','Calor','Sertão'] },
     { t: 'Arte e cultura', w: ['Biojoias','Cestaria','Bolsas','Brincos','Mandalas','Cerâmica','Palha','Madeira','Museu','Teatro','Pintura','Bordado'] }
+  ]},
+  { id: 'distrito-federal', caminho: ['Territórios', 'América', 'Brasil', 'Centro-Oeste'], title: 'Distrito Federal', color: '#3A5BA0', ink: '#FFFFFF', capa: 'ASAS', pages: [
+    { t: 'Cidades', w: ['Brasília','Taguatinga','Ceilândia','Gama','Sobradinho','Planaltina','Guará','Águas Claras','Samambaia','Lago Sul','Cruzeiro','Sudoeste'] },
+    { t: 'Pontos turísticos', w: ['Congresso','Catedral','Esplanada','Alvorada','Planalto','Torre de TV','Ponte JK','Três Poderes','Itamaraty','Ermida Dom Bosco','Memorial JK','Eixo Monumental'] },
+    { t: 'Culinária', w: ['Pequi','Galinhada','Pamonha','Pastel','Caldo de cana','Empadão','Pão de queijo','Baru','Cagaita','Mangaba','Buriti','Cuscuz'] },
+    { t: 'Festas e tradições', w: ['Aniversário','Via Sacra','Festa dos Estados','Carnaval','Festa junina','Quadrilha','Desfile','Posse','Bumba meu boi','Natal','Festival','Folia de Reis'] },
+    { t: 'Natureza', w: ['Cerrado','Lago Paranoá','Ipê','Seca','Céu','Parque Nacional','Águas Emendadas','Cachoeiras','Veredas','Lobo-guará','Pôr do sol','Seriema'] },
+    { t: 'História', w: ['Juscelino','Lúcio Costa','Niemeyer','Candangos','Plano Piloto','Inauguração','Capital','Planalto Central','Dom Bosco','Missão Cruls','Construção','Mudança'] },
+    { t: 'Arquitetura e urbanismo', w: ['Curvas','Concreto','Modernismo','Pilotis','Cobogó','Superquadra','Eixo','Asa Norte','Asa Sul','Tesourinha','Athos Bulcão','Burle Marx'] },
+    { t: 'Música e dança', w: ['Rock','Legião Urbana','Capital Inicial','Plebe Rude','Choro','Samba','Forró','Sertanejo','Viola','Coral','Orquestra','Seresta'] },
+    { t: 'Símbolos e curiosidades', w: ['Brasiliense','Candango','Bandeira','Brasão','Verde','Amarelo','Branco','Cruz','Avião','Quadrado','Capital Federal','Centro-Oeste'] },
+    { t: 'Arte e cultura', w: ['Azulejos','Vitrais','Escultura','Teatro Nacional','Museu Nacional','Cinema','Biblioteca','Feira da Torre','Artesanato','Grafite','Fotografia','Galeria'] }
+  ]},
+  { id: 'goias', caminho: ['Territórios', 'América', 'Brasil', 'Centro-Oeste'], title: 'Goiás', color: '#3D7A4E', ink: '#FFFFFF', capa: 'PEQUI', pages: [
+    { t: 'Cidades', w: ['Goiânia','Anápolis','Aparecida','Rio Verde','Caldas Novas','Pirenópolis','Cidade de Goiás','Alto Paraíso','Catalão','Jataí','Itumbiara','Luziânia'] },
+    { t: 'Pontos turísticos', w: ['Veadeiros','Rio Quente','Vale da Lua','Praça Cívica','Serra Dourada','Santa Bárbara','Lago Corumbá','Termas','Mirante','Catedral','Teatro','Mercado'] },
+    { t: 'Culinária', w: ['Pequi','Empadão goiano','Pamonha','Galinhada','Guariroba','Pão de queijo','Pastelinho','Mané pelado','Doce de leite','Peta','Jiló','Quebra-queixo'] },
+    { t: 'Festas e tradições', w: ['Cavalhadas','Mascarados','Festa do Divino','Fogaréu','Trindade','Folia de Reis','Congada','Pecuária','Carreiros','Festa junina','Rodeio','Carnaval'] },
+    { t: 'Natureza', w: ['Cerrado','Chapada','Águas termais','Rio Araguaia','Cachoeiras','Cânions','Buritis','Pequizeiro','Ipê','Lobo-guará','Ema','Tucano'] },
+    { t: 'História', w: ['Bandeirantes','Anhanguera','Ouro','Vila Boa','Pedro Ludovico','Batismo Cultural','Garimpo','Tropeiros','Fazendas','Gado','Marcha','Mineração'] },
+    { t: 'Personalidades', w: ['Cora Coralina','Bernardo Élis','Siron Franco','Marília Mendonça','Zezé Di Camargo','Leonardo','Leandro','José J. Veiga'] },
+    { t: 'Música e dança', w: ['Sertanejo','Moda de viola','Viola caipira','Catira','Folia','Sanfona','Dupla','Curraleira','Sussa','Congo','Seresta','Banda'] },
+    { t: 'Símbolos e curiosidades', w: ['Goiano','Goianiense','Bandeira','Brasão','Verde','Amarelo','Azul','Estrelas','Cruzeiro do Sul','Coração','Centro-Oeste','Cerrado'] },
+    { t: 'Arte e cultura', w: ['Cerâmica','Bordado','Tear','Fiandeiras','Kalunga','Museu','Teatro','Literatura','Poesia','Prataria','Cinema','Escultura'] }
+  ]},
+  { id: 'mato-grosso', caminho: ['Territórios', 'América', 'Brasil', 'Centro-Oeste'], title: 'Mato Grosso', color: '#B5482E', ink: '#FFFFFF', capa: 'CUIABA', pages: [
+    { t: 'Cidades', w: ['Cuiabá','Várzea Grande','Rondonópolis','Sinop','Tangará da Serra','Cáceres','Sorriso','Lucas do Rio Verde','Barra do Garças','Poconé','Alta Floresta','Nobres'] },
+    { t: 'Pontos turísticos', w: ['Chapada','Véu de Noiva','Transpantaneira','Bom Jardim','Arena Pantanal','Centro Geodésico','Mirante','Cidade de Pedra','Orla','Catedral','Museu','Lagoa Azul'] },
+    { t: 'Culinária', w: ['Maria Isabel','Pacu','Peixe','Mojica de pintado','Farofa de banana','Furrundu','Bolo de arroz','Chá com bolo','Paçoca de pilão','Ventrecha','Guaraná ralado','Pequi'] },
+    { t: 'Festas e tradições', w: ['São Benedito','Cururu','Siriri','Festança','Cavalhada','Festival de Pesca','Carnaval','Festa junina','Rodeio','Congo','Mascarados','Procissão'] },
+    { t: 'Natureza', w: ['Pantanal','Amazônia','Cerrado','Tuiuiú','Jacaré','Onça-pintada','Capivara','Rio Paraguai','Rio Cuiabá','Sucuri','Arara-azul','Ariranha'] },
+    { t: 'História', w: ['Bandeirantes','Ouro','Monções','Vila Bela','Rondon','Divisão','Garimpo','Soja','Agronegócio','Expedição','Xingu','Fazendas'] },
+    { t: 'Personalidades', w: ['Manoel de Barros','Dom Aquino','Liu Arruda','Vanessa da Mata','Nicolas Behr','Dante de Oliveira','Marechal Rondon'] },
+    { t: 'Música e dança', w: ['Rasqueado','Siriri','Cururu','Viola de cocho','Ganzá','Mocho','Lambadão','Sertanejo','Chamamé','Polca','Catira','Sanfona'] },
+    { t: 'Símbolos e curiosidades', w: ['Mato-grossense','Cuiabano','Bandeira','Brasão','Azul','Verde','Amarelo','Branco','Estrela','Calor','Tchapa e cruz','Centro-Oeste'] },
+    { t: 'Arte e cultura', w: ['Cerâmica','Rede','Bordado','Tecelagem','Madeira','Museu','Teatro','Literatura','Poesia','Grafismo','Pintura','Artesanato'] }
+  ]},
+  { id: 'mato-grosso-do-sul', caminho: ['Territórios', 'América', 'Brasil', 'Centro-Oeste'], title: 'Mato Grosso do Sul', color: '#6A4C93', ink: '#FFFFFF', capa: 'TERERE', pages: [
+    { t: 'Cidades', w: ['Campo Grande','Dourados','Corumbá','Três Lagoas','Bonito','Ponta Porã','Aquidauana','Coxim','Naviraí','Miranda','Jardim','Bodoquena'] },
+    { t: 'Pontos turísticos', w: ['Gruta do Lago Azul','Rio da Prata','Abismo Anhumas','Bioparque','Morada dos Baís','Estrada Parque','Forte Coimbra','Rio Sucuri','Mercadão','Feira Central','Boca da Onça','Mirante'] },
+    { t: 'Culinária', w: ['Sobá','Tereré','Chipa','Sopa paraguaia','Arroz carreteiro','Pacu','Pintado','Caldo de piranha','Espetinho','Churrasco','Mandioca','Guavira'] },
+    { t: 'Festas e tradições', w: ['Festival','Cavalhada','Banho de São João','Carnaval','Festa junina','Rodeio','Expogrande','Romaria','Procissão','Folia de Reis','Arraial','Desfile'] },
+    { t: 'Natureza', w: ['Pantanal','Cerrado','Flutuação','Grutas','Rio Paraguai','Tuiuiú','Arara-azul','Onça-pintada','Jacaré','Capivara','Tamanduá','Piranha'] },
+    { t: 'História', w: ['Divisão','Laguna','Ferrovia','Erva-mate','Gado','Fazendas','Migrantes','Japoneses','Paraguaios','Fronteira','Tropeiros','Pantaneiros'] },
+    { t: 'Personalidades', w: ['Ney Matogrosso','Almir Sater','Tetê Espíndola','Luan Santana','Glauce Rocha','Lídia Baís'] },
+    { t: 'Música e dança', w: ['Polca paraguaia','Guarânia','Chamamé','Rasqueado','Viola caipira','Sertanejo','Moda de viola','Harpa','Sanfona','Catira','Pantaneira','Seresta'] },
+    { t: 'Símbolos e curiosidades', w: ['Campo-grandense','Bandeira','Brasão','Verde','Branco','Azul','Amarelo','Estrela','Morena','Pantaneiro','Centro-Oeste','Ipê'] },
+    { t: 'Arte e cultura', w: ['Cerâmica','Terena','Kadiwéu','Bugres','Museu','Teatro','Pintura','Escultura','Bordado','Cestaria','Couro','Fotografia'] }
   ]}
 ];
