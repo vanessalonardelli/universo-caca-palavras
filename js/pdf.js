@@ -15,7 +15,7 @@ function pdfFooter(doc, n) {
 }
 function pdfPuzzle(doc, mi, pi, diff, folio) {
   const m = MAGS[mi], page = m.pages[pi], pz = buildPuzzle(mi, pi, diff), c = rgb(m.color);
-  pdfHeader(doc, m, `nº ${m.n}  ${m.title}`);
+  pdfHeader(doc, m, m.title);
   doc.setTextColor(...INK); doc.setFont('helvetica', 'bold'); doc.setFontSize(24); doc.text(page.t, 105, 36, { align: 'center' });
   doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.setTextColor(90, 95, 120);
   doc.text(`Página ${pi + 1} de ${m.pages.length}. Nível ${DIFFS[diff].label.toLowerCase()}: ${DIFFS[diff].hint.toLowerCase()}.`, 105, 43, { align: 'center' });
@@ -34,7 +34,7 @@ function pdfPuzzle(doc, mi, pi, diff, folio) {
 }
 function pdfAnswers(doc, mi, list, diff, folio) {
   const m = MAGS[mi], c = rgb(m.color);
-  pdfHeader(doc, m, `nº ${m.n}  ${m.title}`);
+  pdfHeader(doc, m, m.title);
   doc.setTextColor(...INK); doc.setFont('helvetica', 'bold'); doc.setFontSize(22); doc.text('Gabarito', 105, 34, { align: 'center' });
   const cell = 5, size = cell * N, xs = [22, 113], ys = [52, 166];
   list.forEach((pi, k) => {
@@ -59,7 +59,7 @@ function pdfCover(doc, mi, diff) {
   doc.setGState(new doc.GState({ opacity: 1 }));
   doc.setTextColor(...ink); doc.setFontSize(54); doc.text('UNIVERSO', 14, 38);
   doc.setFontSize(30); doc.text('CAÇA-PALAVRAS', 15, 52);
-  doc.setFontSize(16); doc.text(`Revistinha nº ${m.n}`, 16, 66);
+  doc.setFontSize(16); doc.text(pathOf(m).join(' / '), 16, 66);
   doc.setFontSize(40); doc.text(doc.splitTextToSize(m.title, 180), 14, 90);
   doc.setFont('helvetica', 'normal'); doc.setFontSize(14);
   doc.text(`${m.pages.length} caça-palavras com gabarito. Nível ${DIFFS[diff].label.toLowerCase()}.`, 16, 112);
@@ -68,7 +68,7 @@ function pdfCover(doc, mi, diff) {
   doc.setFontSize(12);
   m.pages.forEach((p, i) => {
     const x = 24 + (i < 5 ? 0 : 86), y = 198 + (i % 5) * 15;
-    doc.setFont('helvetica', 'bold'); doc.setTextColor(...(m.id === 'musica' ? INK : c)); doc.text(String(i + 1).padStart(2, '0'), x, y);
+    doc.setFont('helvetica', 'bold'); doc.setTextColor(...(m.ink === '#FFFFFF' ? c : INK)); doc.text(String(i + 1).padStart(2, '0'), x, y);
     doc.setFont('helvetica', 'normal'); doc.setTextColor(...INK); doc.text(p.t, x + 10, y);
   });
 }
@@ -100,7 +100,7 @@ async function downloadMag(mi, btn) {
     const m = MAGS[mi]; pdfCover(doc, mi, state.diff); let folio = 2;
     m.pages.forEach((_, pi) => { doc.addPage(); pdfPuzzle(doc, mi, pi, state.diff, folio++); });
     for (let k = 0; k < m.pages.length; k += 4) { doc.addPage(); pdfAnswers(doc, mi, m.pages.map((_, i) => i).slice(k, k + 4), state.diff, folio++); }
-    await deliver(doc, `universo-caca-palavras-n${m.n}-${m.id}-${state.diff}.pdf`, btn);
+    await deliver(doc, `universo-caca-palavras-${m.id}-${state.diff}.pdf`, btn);
   } finally { btn.disabled = false; }
 }
 

@@ -1,15 +1,28 @@
 // Telas, menu de temas, seleção das palavras, marca-texto e progresso.
-const SHOWCASE = { cinema: 'PIPOCA', musica: 'SAMBA', series: 'CHAVES', variedades: 'ACAI', crepusculo: 'MACA', 'lua-nova': 'LOBO', eclipse: 'ANEL', amanhecer: 'BERCO', 'sol-da-meia-noite': 'PIANO' };
-const colecaoDe = m => m.colecao || 'Temas variados';
-const COLECOES = [...new Set(MAGS.map(colecaoDe))];
+/* ---------- estrutura em árvore ----------
+   Cada revistinha tem um "caminho" (categoria > grupo > subgrupo...). Os grupos nascem dos caminhos. */
+const pathOf = m => m.caminho && m.caminho.length ? m.caminho : ['Outros'];
+const CATEGORIAS = [...new Set(MAGS.map(m => pathOf(m)[0]))];
+const startsWith = (p, path) => path.every((g, i) => p[i] === g);
+function childrenOf(path) {
+  const groups = [], mags = [];
+  MAGS.forEach((m, mi) => {
+    const p = pathOf(m);
+    if (p.length < path.length || !startsWith(p, path)) return;
+    if (p.length === path.length) mags.push(mi);
+    else if (!groups.includes(p[path.length])) groups.push(p[path.length]);
+  });
+  return { groups, mags };
+}
+const magsUnder = path => MAGS.map((m, mi) => mi).filter(mi => startsWith(pathOf(MAGS[mi]), path) && pathOf(MAGS[mi]).length >= path.length);
 
-/* Destaques do carrossel da página inicial. Use o id da revistinha; com pi, o botão abre direto aquela página (pi: 0 é a página 1); cor é opcional. */
+/* Destaques do carrossel. Use id (revistinha) ou grupo (caminho). Com pi, abre direto a página (pi: 0 é a página 1). cor é opcional. */
 const DESTAQUES = [
-  { id: 'variedades', pi: 9, cor: '#1F6B4A', selo: 'Especial de fim de ano', titulo: 'Clima de Natal', texto: 'Panetone, rabanada, pisca-pisca e amigo secreto: doze palavras para entrar no espírito das festas.' },
-  { id: 'crepusculo', selo: 'Coleção nova', titulo: 'Saga Crepúsculo', texto: 'Cinco revistinhas, uma para cada livro, incluindo Sol da Meia-Noite. Volte para Forks!' },
-  { id: 'cinema', selo: 'Luz, câmera, letras', titulo: 'Cinema em Cartaz', texto: 'Clássicos, animações, cinema brasileiro e muito mais. Pegue a pipoca e comece.' },
-  { id: 'musica', selo: 'Aumenta o som', titulo: 'Som na Caixa', texto: 'Do samba ao rock brasileiro, de instrumentos às cantoras que marcaram época.' },
-  { id: 'series', selo: 'Só mais um episódio', titulo: 'Maratona de Séries', texto: 'Novelas inesquecíveis, desenhos animados e séries clássicas para maratonar.' }
+  { id: 'festas', pi: 9, cor: '#1F6B4A', selo: 'Especial de fim de ano', titulo: 'Clima de Natal', texto: 'Panetone, rabanada, pisca-pisca e amigo secreto: doze palavras para entrar no espírito das festas.' },
+  { grupo: ['Cinema e Livros', 'Saga Crepúsculo'], selo: 'Saga completa', titulo: 'Saga Crepúsculo', texto: 'Cinco revistinhas, uma para cada livro, incluindo Sol da Meia-Noite. Volte para Forks!' },
+  { grupo: ['Territórios', 'América', 'Brasil'], selo: 'Novidade', titulo: 'Brasil de ponta a ponta', texto: 'Símbolos nacionais, folclore, festas populares e culinária. Em breve, um caça-palavras para cada estado.' },
+  { id: 'comidas', selo: 'Hora do lanche', titulo: 'Sabores do Brasil', texto: 'Comidas típicas, doces caseiros, café da manhã e feira livre. Dá até fome.' },
+  { id: 'cinema', selo: 'Luz, câmera, letras', titulo: 'Cinema em Cartaz', texto: 'Clássicos, animações, cinema brasileiro e muito mais. Pegue a pipoca e comece.' }
 ];
 const COLORS = [
   { n: 'Amarelo', c: '#FFE14D' }, { n: 'Rosa', c: '#FF7EB6' }, { n: 'Verde', c: '#5EE08A' },
@@ -22,7 +35,7 @@ const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;
 function load(k, d) { try { const v = localStorage.getItem('universo-cp:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
 function save(k, v) { try { localStorage.setItem('universo-cp:' + k, JSON.stringify(v)); } catch (e) {} }
 const state = {
-  view: 'home', mi: 0, pi: 0,
+  view: 'home', mi: 0, pi: 0, path: [],
   diff: load('diff', 'medio'),
   color: load('color', COLORS[0].c),
   progress: load('progress', {}),
@@ -55,30 +68,45 @@ themeBtn.onclick = () => {
 /* ---------- menu de temas ---------- */
 const drawer = document.getElementById('drawer'), scrim = document.getElementById('scrim'), burger = document.getElementById('burger');
 function renderDrawer() {
+  const curPath = state.view === 'grupo' ? state.path : state.view === 'home' ? [] : pathOf(MAGS[state.mi]);
+  const magLink = mi => {
+    const cur = (state.view === 'mag' || state.view === 'play') && state.mi === mi;
+    return `<button class="dr-link${cur ? ' cur' : ''}" style="--c:${MAGS[mi].color}" data-go="mag:${mi}" ${cur ? 'aria-current="page"' : ''}>
+      <span class="dot"></span><span>${esc(MAGS[mi].title)}</span></button>`;
+  };
+  /* grupo (saga, continente, país...) aparece como um item; o + abre o que tem dentro */
+  const groupNode = path => {
+    const { groups, mags } = childrenOf(path), first = magsUnder(path)[0];
+    const open = startsWith(curPath, path) && curPath.length >= path.length;
+    return `<details class="dr-grp" ${open ? 'open' : ''}>
+      <summary class="dr-link" style="--c:${MAGS[first].color}"><span class="dot stack"></span><span>${esc(path[path.length - 1])}</span></summary>
+      <div class="dr-sub">
+        ${mags.map(magLink).join('')}
+        ${groups.map(g => groupNode([...path, g])).join('')}
+        <button class="dr-link all" data-grp="${esc(JSON.stringify(path))}">Ver tudo de ${esc(path[path.length - 1])}</button>
+      </div>
+    </details>`;
+  };
   drawer.innerHTML = `
     <div class="drawer-head"><h2>Temas</h2><button class="x" id="drClose" aria-label="Fechar o menu">×</button></div>
-    <button class="dr-link home" data-go="home">Início: todas as revistinhas</button>
-    ${COLECOES.map(col => `<h3 class="dr-col" data-col="${esc(col)}">${esc(col)}</h3>` + MAGS.map((m, mi) => colecaoDe(m) !== col ? '' : `
-      <details ${state.view !== 'home' && state.mi === mi ? 'open' : ''} style="--c:${m.color}">
-        <summary><span class="dot"></span>nº ${m.n} ${esc(m.title)}</summary>
+    <button class="dr-link home" data-go="home">Início</button>
+    ${CATEGORIAS.map(cat => {
+      const { groups, mags } = childrenOf([cat]);
+      return `<details class="dr-cat" ${curPath[0] === cat ? 'open' : ''}>
+        <summary>${esc(cat)}</summary>
         <div class="dr-pages">
-          ${m.pages.map((p, pi) => {
-            const cur = state.view === 'play' && state.mi === mi && state.pi === pi;
-            return `<button class="dr-link${cur ? ' cur' : ''}" data-go="play:${mi}:${pi}" ${cur ? 'aria-current="page"' : ''}>
-              <span class="n">${pi + 1}</span><span>${esc(p.t)}</span>${getProg(mi, pi).done ? '<span class="ok">feita</span>' : ''}</button>`;
-          }).join('')}
-          <button class="dr-link all" data-go="mag:${mi}">Ver a revistinha inteira</button>
+          ${mags.map(magLink).join('')}
+          ${groups.map(g => groupNode([cat, g])).join('')}
         </div>
-      </details>`).join('')).join('')}`;
+      </details>`;
+    }).join('')}`;
   drawer.querySelector('#drClose').onclick = closeDrawer;
 }
-function openDrawer(col) {
+function openDrawer() {
   renderDrawer(); drawer.classList.add('on'); scrim.classList.add('on');
   burger.setAttribute('aria-expanded', 'true'); document.body.style.overflow = 'hidden';
   setTimeout(() => {
     drawer.querySelector('#drClose').focus();
-    const h = typeof col === 'string' && [...drawer.querySelectorAll('.dr-col')].find(x => x.dataset.col === col);
-    if (h) h.scrollIntoView({ block: 'start' });
   }, 50);
 }
 function closeDrawer(refocus = true) {
@@ -92,6 +120,8 @@ scrim.onclick = () => closeDrawer();
 document.getElementById('brand').onclick = () => go('home');
 document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeDrawer(); document.getElementById('overlay').classList.remove('on'); } });
 drawer.addEventListener('click', e => {
+  const g = e.target.closest('[data-grp]');
+  if (g) { closeDrawer(false); go('grupo', JSON.parse(g.dataset.grp)); return; }
   const b = e.target.closest('[data-go]'); if (!b) return;
   const [v, mi, pi] = b.dataset.go.split(':');
   closeDrawer(false);
@@ -101,7 +131,7 @@ drawer.addEventListener('click', e => {
 /* ---------- capas ---------- */
 function coverHTML(mi, cor) {
   const m = MAGS[mi]; const R = makeRng(hashStr('capa' + m.id));
-  const word = SHOWCASE[m.id] || m.pages[0].w.map(norm).find(w => w.length >= 4 && w.length <= 6) || 'LETRAS';
+  const word = (m.capa || m.pages[0].w.map(norm).find(w => w.length >= 4 && w.length <= 6) || 'LETRAS').slice(0, 6);
   let cells = '';
   for (let i = 0; i < 28; i++) {
     const row = Math.floor(i / 7), col = i % 7;
@@ -110,28 +140,76 @@ function coverHTML(mi, cor) {
   }
   const done = m.pages.filter((_, pi) => getProg(mi, pi).done).length;
   return `<div class="cover-face" style="--c:${cor || m.color};--ci:${cor ? '#FFFFFF' : m.ink}">
-      <div class="cover-top"><span class="cover-brand">Universo<small>caça-palavras</small></span><span class="cover-num">nº ${m.n}</span></div>
-      <div class="cover-title">${esc(m.title)}</div>
+      <div class="cover-top"><span class="cover-brand">Universo<small>caça-palavras</small></span></div>
+      <div class="cover-title${m.title.length > 14 ? ' long' : ''}">${esc(m.title)}</div>
       <div class="cover-grid" aria-hidden="true">${cells}</div>
       <div class="cover-meta"><span>${m.pages.length} páginas</span><span>${done ? done + ' feitas' : 'Nova'}</span></div>
     </div>`;
 }
 
 /* ---------- telas ---------- */
-let timerId = null, startTime = 0, carTimer = null;
+let carTimer = null;
 function render() {
-  clearInterval(timerId); clearTimeout(carTimer);
+  clearTimeout(carTimer);
   if (state.view === 'home') renderHome();
+  else if (state.view === 'grupo') renderGrupo();
   else if (state.view === 'mag') renderMag();
   else renderPlay();
 }
-function go(view, mi, pi) {
-  state.view = view; if (mi !== undefined) state.mi = mi; if (pi !== undefined) state.pi = pi;
+function go(view, a, b) {
+  state.view = view;
+  if (view === 'grupo') state.path = a;
+  else { if (a !== undefined) state.mi = a; if (b !== undefined) state.pi = b; }
   render(); window.scrollTo({ top: 0 });
 }
 
+/* ---------- caminho (Início › Categoria › ...) ---------- */
+function crumbsHTML(path, atual) {
+  const parts = ['<button class="crumb" data-crumb="-1">Início</button>'];
+  path.forEach((g, i) => parts.push(i === path.length - 1 && !atual
+    ? `<span class="crumb cur" aria-current="page">${esc(g)}</span>`
+    : `<button class="crumb" data-crumb="${i}">${esc(g)}</button>`));
+  if (atual) parts.push(`<span class="crumb cur" aria-current="page">${esc(atual)}</span>`);
+  return `<nav class="crumbs" aria-label="Caminho">${parts.join('<span class="sep" aria-hidden="true">›</span>')}</nav>`;
+}
+function bindCrumbs(path) {
+  app.querySelectorAll('[data-crumb]').forEach(b => b.onclick = () => {
+    const i = +b.dataset.crumb; if (i < 0) go('home'); else go('grupo', path.slice(0, i + 1));
+  });
+}
+function groupCardHTML(path) {
+  const ms = magsUnder(path), temas = ms.reduce((s, mi) => s + MAGS[mi].pages.length, 0);
+  return `<button class="col-card" data-grp="${esc(JSON.stringify(path))}">
+    <span class="spines" aria-hidden="true">${ms.slice(0, 8).map(mi => `<i style="--c:${MAGS[mi].color}"></i>`).join('')}</span>
+    <span class="col-name">${esc(path[path.length - 1])}</span>
+    <span class="col-meta">${ms.length} ${ms.length === 1 ? 'revistinha' : 'revistinhas'}, ${temas} temas</span>
+  </button>`;
+}
+function bindGroupCards() {
+  app.querySelectorAll('[data-grp]').forEach(b => b.onclick = () => go('grupo', JSON.parse(b.dataset.grp)));
+}
+
+function renderGrupo() {
+  const path = state.path, { groups, mags } = childrenOf(path);
+  if (!mags.length && !groups.length) return go('home');
+  const total = magsUnder(path).length;
+  app.innerHTML = `
+  ${crumbsHTML(path)}
+  <header class="grp-head">
+    <h1 class="grp-title">${esc(path[path.length - 1])}</h1>
+    <p class="mag-sub">${total} ${total === 1 ? 'revistinha' : 'revistinhas'} para jogar e imprimir.</p>
+  </header>
+  ${mags.length ? `<section class="shelf">
+    ${mags.map(mi => `<button class="cover" data-mag="${mi}" aria-label="Abrir ${esc(MAGS[mi].title)}">${coverHTML(mi)}</button>`).join('')}
+  </section>` : ''}
+  ${groups.length ? `<div class="sec-head"><h2 class="sec-title">Explore também</h2></div>
+  <section class="col-grid">${groups.map(g => groupCardHTML([...path, g])).join('')}</section>` : ''}`;
+  bindCrumbs(path); bindGroupCards();
+  app.querySelectorAll('[data-mag]').forEach(b => b.onclick = () => go('mag', +b.dataset.mag));
+}
+
 function renderHome() {
-  const dest = DESTAQUES.map(d => ({ ...d, mi: MAGS.findIndex(m => m.id === d.id) })).filter(d => d.mi >= 0);
+  const dest = DESTAQUES.map(d => ({ ...d, mi: d.grupo ? (magsUnder(d.grupo)[0] ?? -1) : MAGS.findIndex(m => m.id === d.id) })).filter(d => d.mi >= 0);
   app.innerHTML = `
   <header class="hero">
     <p class="kicker">★ Passatempos para todas as idades ★</p>
@@ -158,7 +236,7 @@ function renderHome() {
             <span class="selo">${esc(d.selo)}</span>
             <h3 class="slide-title">${esc(d.titulo)}</h3>
             <p>${esc(d.texto)}</p>
-            <button class="btn" data-dest="${k}">${d.pi !== undefined ? 'Jogar agora' : 'Abrir revistinha'}</button>
+            <button class="btn" data-dest="${k}">${d.pi !== undefined ? 'Jogar agora' : d.grupo ? 'Explorar' : 'Abrir revistinha'}</button>
           </div>
           <div class="slide-art" aria-hidden="true"><div class="cover">${coverHTML(d.mi, d.cor)}</div></div>
         </article>`;
@@ -167,18 +245,8 @@ function renderHome() {
   </section>
   <div class="car-foot">${dest.map((d, k) => `<button class="dot-btn" data-go-slide="${k}" aria-label="Ir para o destaque ${k + 1}"><i></i></button>`).join('')}</div>` : ''}
 
-  <div class="sec-head"><h2 class="sec-title">Coleções</h2></div>
-  <section class="col-grid">
-    ${COLECOES.map(col => {
-      const ms = MAGS.filter(m => colecaoDe(m) === col);
-      const temas = ms.reduce((s, m) => s + m.pages.length, 0);
-      return `<button class="col-card" data-col="${esc(col)}">
-        <span class="spines" aria-hidden="true">${ms.map(m => `<i style="--c:${m.color}"></i>`).join('')}</span>
-        <span class="col-name">${esc(col)}</span>
-        <span class="col-meta">${ms.length} revistinhas, ${temas} temas</span>
-      </button>`;
-    }).join('')}
-  </section>
+  <div class="sec-head"><h2 class="sec-title">Categorias</h2></div>
+  <section class="col-grid">${CATEGORIAS.map(cat => groupCardHTML([cat])).join('')}</section>
 
   <div class="sec-head"><h2 class="sec-title">Como funciona</h2></div>
   <section class="how">
@@ -192,10 +260,10 @@ function renderHome() {
     const mi = Math.floor(Math.random() * MAGS.length), pi = Math.floor(Math.random() * MAGS[mi].pages.length);
     go('play', mi, pi);
   };
-  app.querySelectorAll('[data-col]').forEach(b => b.onclick = () => openDrawer(b.dataset.col));
+  bindGroupCards();
   app.querySelectorAll('[data-dest]').forEach(b => b.onclick = () => {
     const d = dest[+b.dataset.dest];
-    if (d.pi !== undefined) go('play', d.mi, d.pi); else go('mag', d.mi);
+    if (d.pi !== undefined) go('play', d.mi, d.pi); else if (d.grupo) go('grupo', d.grupo); else go('mag', d.mi);
   });
   if (dest.length) setupCarousel();
 }
@@ -246,12 +314,12 @@ function dlNote() { return ''; }
 function renderMag() {
   const m = MAGS[state.mi], mi = state.mi;
   app.innerHTML = `
-  <div class="topbar"><button class="back" id="back">Voltar ao início</button></div>
-  <header class="mag-head">
+  ${crumbsHTML(pathOf(m), m.title)}
+  <header class="mag-head" style="--c:${m.color}">
     <div class="cover">${coverHTML(mi)}</div>
     <div>
       <h1 class="mag-title">${esc(m.title)}</h1>
-      <p class="mag-sub">Revistinha nº ${m.n}. ${m.pages.length} caça-palavras, nível ${DIFFS[state.diff].label.toLowerCase()}.</p>
+      <p class="mag-sub">${m.pages.length} caça-palavras, nível ${DIFFS[state.diff].label.toLowerCase()}.</p>
       <div class="buy">
         <button class="btn" id="dlMag">Baixar revistinha em PDF</button>
         <div class="seg" role="group" aria-label="Nível" style="--c:${m.color};--ci:${m.ink};margin:0">
@@ -273,7 +341,7 @@ function renderMag() {
       </button>`;
     }).join('')}
   </section>`;
-  app.querySelector('#back').onclick = () => go('home');
+  bindCrumbs(pathOf(m));
   app.querySelectorAll('[data-page]').forEach(b => b.onclick = () => go('play', mi, +b.dataset.page));
   app.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => { state.diff = b.dataset.diff; save('diff', state.diff); render(); });
   app.querySelector('#dlMag').onclick = e => downloadMag(mi, e.currentTarget);
@@ -289,7 +357,7 @@ function renderPlay() {
   <div class="play" style="--c:${m.color};--ci:${m.ink}">
     <div>
       <h1 class="play-title">${esc(page.t)}</h1>
-      <div class="play-sub"><span>${esc(m.title)}, página ${pi + 1} de ${m.pages.length}</span><span class="timer" id="timer">00:00</span></div>
+      <div class="play-sub"><span>${esc(m.title)}, página ${pi + 1} de ${m.pages.length}</span>${prog.done ? '<span>Página completa</span>' : ''}</div>
       <div class="seg" role="group" aria-label="Nível">
         ${Object.entries(DIFFS).map(([k, d]) => `<button data-diff="${k}" aria-pressed="${k === state.diff}" title="${esc(d.hint)}">${d.label}</button>`).join('')}
       </div>
@@ -344,13 +412,6 @@ function renderPlay() {
   }
   drawFound();
 
-  /* cronômetro */
-  startTime = Date.now();
-  const timerEl = app.querySelector('#timer');
-  const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
-  if (!prog.done) timerId = setInterval(() => { timerEl.textContent = fmt(Math.floor((Date.now() - startTime) / 1000)); }, 1000);
-  else timerEl.textContent = 'Completa';
-
   /* seleção */
   const clamp = v => Math.max(0, Math.min(N - 1, v));
   function cellAt(e) {
@@ -386,8 +447,8 @@ function renderPlay() {
     if (hit) {
       p.found[hit.key] = state.color; setProg(mi, pi, p); drawFound();
       if (Object.keys(p.found).length === pz.places.length && !p.done) {
-        p.done = true; p.time = Math.floor((Date.now() - startTime) / 1000); setProg(mi, pi, p);
-        clearInterval(timerId); timerEl.textContent = 'Completa'; setTimeout(() => celebrate(fmt(p.time)), 450);
+        p.done = true; setProg(mi, pi, p);
+        setTimeout(celebrate, 450);
       } else toast(`Achou: ${hit.display}`);
     } else if (Math.max(Math.abs(a.r - b.r), Math.abs(a.c - b.c)) >= 2) toast('Essa não está na lista. Tente de novo.');
   }
@@ -453,9 +514,9 @@ function confirmBox(title, text, okLabel, onOk) {
   document.getElementById('dCancel').onclick = close;
   document.getElementById('dOk').onclick = () => { close(); onOk(); };
 }
-function celebrate(time) {
+function celebrate() {
   const m = MAGS[state.mi], last = state.pi === m.pages.length - 1;
-  const close = openDialog(`<h2>Página completa!</h2><p>Você achou todas as palavras de “${esc(m.pages[state.pi].t)}” em ${time}.</p>
+  const close = openDialog(`<h2>Página completa!</h2><p>Você achou todas as palavras de “${esc(m.pages[state.pi].t)}”.</p>
     <div class="row"><button class="btn ghost" id="dMag">Voltar à revistinha</button>
     <button class="btn" id="dNext">${last ? 'Ver outras revistinhas' : 'Próxima página'}</button></div>`, m.color);
   document.getElementById('dMag').onclick = () => { close(); go('mag'); };
