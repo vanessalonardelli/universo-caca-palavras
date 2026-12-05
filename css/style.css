@@ -168,7 +168,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .cover-brand small{display:block;font-family:var(--type);font-weight:700;font-size:11px;margin-top:2px}
 .cover-num{font-family:var(--type);font-weight:700;font-size:14px}
 .cover-title{font-family:var(--display);font-size:24px;line-height:1.02;margin:10px 0 0;max-width:9ch}
-.cover-title.long{font-size:19px}
+.cover-title.long{font-size:18px;max-width:12ch}
 .cover-grid{margin-top:auto;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-family:var(--type);font-weight:700;font-size:14px;text-align:center}
 .cover-grid span{background:#FFF6E0;color:#2B1E16;border-radius:2px;line-height:1.75}
 .cover-grid .hit{background:#F5D04A}
