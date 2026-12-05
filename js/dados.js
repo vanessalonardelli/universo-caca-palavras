@@ -426,5 +426,89 @@ const MAGS = [
     { t: 'Música e dança', w: ['Forró','Xote','Baião','Coco','Samba de pareia','Taieira','Cacumbi','Sanfona','Zabumba','Triângulo','Repente','Pífano'] },
     { t: 'Símbolos e curiosidades', w: ['Sergipano','Bandeira','Brasão','Verde','Amarelo','Azul','Branco','Estrelas','Menor estado','Caranguejo','Nordeste','Litoral'] },
     { t: 'Artesanato e cultura', w: ['Renda irlandesa','Bordado','Cerâmica','Palha','Couro','Cordel','Museu','Teatro','Xilogravura','Escultura','Bonecos','Fuxico'] }
+  ]},
+  { id: 'acre', caminho: ['Territórios', 'América', 'Brasil', 'Norte'], title: 'Acre', color: '#5A7D2E', ink: '#FFFFFF', capa: 'XAPURI', pages: [
+    { t: 'Cidades', w: ['Rio Branco','Cruzeiro do Sul','Sena Madureira','Tarauacá','Feijó','Brasileia','Xapuri','Plácido de Castro','Epitaciolândia','Mâncio Lima','Assis Brasil','Porto Acre'] },
+    { t: 'Pontos turísticos', w: ['Palácio','Gameleira','Passarela','Mercado Velho','Geoglifos','Serra do Divisor','Catedral','Memorial','Orla','Museu da Borracha','Praça','Rio Acre'] },
+    { t: 'Culinária', w: ['Castanha','Tacacá','Baixaria','Tucupi','Farinha','Pirarucu','Tambaqui','Açaí','Banana','Macaxeira','Cupuaçu','Mingau'] },
+    { t: 'Festas e tradições', w: ['Expoacre','Festa junina','Quadrilha','Carnaval','Procissão','Romaria','Festival','Folia de Reis','Arraial','Cavalgada','Desfile','Feira'] },
+    { t: 'Natureza', w: ['Floresta','Amazônia','Seringueira','Castanheira','Rio Juruá','Rio Purus','Igarapé','Onça','Macaco','Arara','Várzea','Chuva'] },
+    { t: 'História', w: ['Revolução','Tratado','Bolívia','Plácido de Castro','Seringueiros','Borracha','Empates','Reserva','Território','Estado','Nordestinos','Autonomia'] },
+    { t: 'Personalidades', w: ['Chico Mendes','Marina Silva','Glória Perez','João Donato','Armando Nogueira'] },
+    { t: 'Música e dança', w: ['Forró','Seresta','Viola','Sanfona','Toada','Cantoria','Banda','Coral','Tambor','Maracá','Flauta','Pandeiro'] },
+    { t: 'Símbolos e curiosidades', w: ['Acriano','Bandeira','Brasão','Amarelo','Verde','Vermelho','Estrela','Extremo oeste','Fuso horário','Norte','Fronteira','Seringal'] },
+    { t: 'Arte e cultura', w: ['Indígena','Miçangas','Sementes','Cestaria','Cerâmica','Látex','Couro vegetal','Grafismo','Madeira','Museu','Teatro','Pintura'] }
+  ]},
+  { id: 'amapa', caminho: ['Territórios', 'América', 'Brasil', 'Norte'], title: 'Amapá', color: '#2E7D8C', ink: '#FFFFFF', capa: 'MARCO', pages: [
+    { t: 'Cidades', w: ['Macapá','Santana','Laranjal do Jari','Oiapoque','Mazagão','Porto Grande','Tartarugalzinho','Calçoene','Amapá','Pedra Branca','Serra do Navio','Vitória do Jari'] },
+    { t: 'Pontos turísticos', w: ['Marco Zero','Fortaleza','Trapiche','Orla','Casa do Artesão','Museu Sacaca','Zerão','Igreja','Curiaú','Ponte Binacional','Tumucumaque','Mercado'] },
+    { t: 'Culinária', w: ['Açaí','Tacacá','Maniçoba','Camarão no bafo','Pato no tucupi','Filhote','Pirarucu','Gurijuba','Farinha','Bacaba','Cupuaçu','Jambu'] },
+    { t: 'Festas e tradições', w: ['Marabaixo','Batuque','São Tiago','Círio de Nazaré','Tambores','Festa junina','Quadrilha','Carnaval','Festa do Divino','Expofeira','Caixeiros','Procissão'] },
+    { t: 'Natureza', w: ['Amazonas','Pororoca','Floresta','Manguezal','Cerrado','Igarapés','Lagos','Ilhas','Peixe-boi','Guará','Cabo Orange','Chuva'] },
+    { t: 'História', w: ['Contestado','Franceses','Guiana','Território','Manganês','Ouro','Quilombos','Mazagão Velho','Portugueses','Autonomia','Cabralzinho','Fronteira'] },
+    { t: 'Povos e comunidades', w: ['Waiãpi','Palikur','Karipuna','Galibi','Quilombolas','Ribeirinhos','Caboclos','Indígenas','Pescadores','Extrativistas','Castanheiros','Garimpeiros'] },
+    { t: 'Música e dança', w: ['Marabaixo','Batuque','Caixa','Tambor','Ladainha','Carimbó','Brega','Forró','Toada','Sanfona','Viola','Maracá'] },
+    { t: 'Símbolos e curiosidades', w: ['Amapaense','Bandeira','Brasão','Azul','Verde','Amarelo','Preto','Branco','Fortaleza','Linha do Equador','Meio do Mundo','Norte'] },
+    { t: 'Arte e cultura', w: ['Cerâmica','Grafismo','Miçangas','Sementes','Cestaria','Madeira','Palha','Museu','Teatro','Pintura','Escultura','Biojoias'] }
+  ]},
+  { id: 'amazonas', caminho: ['Territórios', 'América', 'Brasil', 'Norte'], title: 'Amazonas', color: '#2D7A3A', ink: '#FFFFFF', capa: 'BOTO', pages: [
+    { t: 'Cidades', w: ['Manaus','Parintins','Itacoatiara','Manacapuru','Tefé','Coari','Tabatinga','Humaitá','Barcelos','Maués','Novo Airão','São Gabriel'] },
+    { t: 'Pontos turísticos', w: ['Teatro Amazonas','Rio Negro','Mercado','Ponta Negra','Bumbódromo','Musa','Anavilhanas','Porto','Praia da Lua','Catedral','Palácio','Mirante'] },
+    { t: 'Culinária', w: ['Tacacá','Tambaqui','Pirarucu','Jaraqui','X-caboquinho','Tucumã','Pupunha','Açaí','Cupuaçu','Guaraná','Caldeirada','Farinha'] },
+    { t: 'Festas e tradições', w: ['Boi-bumbá','Garantido','Caprichoso','Ciranda','Festa do Guaraná','Carnaboi','Folclórico','Toadas','Cunhã-poranga','Pajé','Sinhazinha','Tribos'] },
+    { t: 'Natureza', w: ['Floresta','Rio Amazonas','Rio Solimões','Igarapé','Igapó','Vitória-régia','Boto','Peixe-boi','Onça','Sumaúma','Pico da Neblina','Seringueira'] },
+    { t: 'História', w: ['Ciclo da borracha','Zona Franca','Seringueiros','Indígenas','Missões','Exploradores','Orellana','Manaós','Barés','Barra','Navegação','Cabanagem'] },
+    { t: 'Povos e comunidades', w: ['Ticuna','Sateré-Mawé','Yanomami','Baniwa','Tukano','Mura','Kambeba','Ribeirinhos','Caboclos','Pescadores','Castanheiros','Indígenas'] },
+    { t: 'Música e dança', w: ['Toada','Ciranda','Batucada','Tambor','Maracá','Levantador','Forró','Brega','Sanfona','Dança','Flauta','Pandeiro'] },
+    { t: 'Símbolos e curiosidades', w: ['Amazonense','Manauara','Bandeira','Brasão','Azul','Branco','Vermelho','Estrelas','Maior estado','Norte','Rios','Biodiversidade'] },
+    { t: 'Arte e cultura', w: ['Literatura','Poesia','Teatro','Ópera','Cerâmica','Cestaria','Grafismo','Biojoias','Sementes','Palha','Madeira','Museu'] }
+  ]},
+  { id: 'para', caminho: ['Territórios', 'América', 'Brasil', 'Norte'], title: 'Pará', color: '#7A3E8C', ink: '#FFFFFF', capa: 'JAMBU', pages: [
+    { t: 'Cidades', w: ['Belém','Santarém','Marabá','Ananindeua','Castanhal','Altamira','Parauapebas','Bragança','Soure','Salinópolis','Alter do Chão','Tucuruí'] },
+    { t: 'Pontos turísticos', w: ['Ver-o-Peso','Docas','Teatro da Paz','Mangal das Garças','Basílica','Forte do Presépio','Ilha do Marajó','Atalaia','Feliz Lusitânia','Bosque','Museu Goeldi','Cotijuba'] },
+    { t: 'Culinária', w: ['Pato no tucupi','Maniçoba','Tacacá','Açaí com peixe','Jambu','Filhote','Vatapá','Piracuí','Cupuaçu','Bacuri','Queijo do Marajó','Chibé'] },
+    { t: 'Festas e tradições', w: ['Círio de Nazaré','Corda','Berlinda','Sairé','Arraial','Quadrilha','Pássaros juninos','Marujada','Romaria fluvial','Trasladação','Procissão','Carnaval'] },
+    { t: 'Natureza', w: ['Rio Amazonas','Rio Tapajós','Rio Xingu','Búfalos','Guarás','Floresta','Igarapés','Praias','Castanheira','Vitória-régia','Pororoca','Carajás'] },
+    { t: 'História', w: ['Cabanagem','Cabanos','Fundação','Ciclo da borracha','Grão-Pará','Adesão do Pará','Marajoara','Tapajônica','Portugueses','Missões','Mineração','Transamazônica'] },
+    { t: 'Personalidades', w: ['Fafá de Belém','Joelma','Gaby Amarantos','Dira Paes','Dona Onete','Pinduca','Benedito Nunes','Sócrates','Mestre Verequete','Leila Pinheiro'] },
+    { t: 'Música e dança', w: ['Carimbó','Lambada','Guitarrada','Tecnobrega','Aparelhagem','Siriá','Lundu','Retumbão','Curimbó','Banjo','Maracá','Xote'] },
+    { t: 'Símbolos e curiosidades', w: ['Paraense','Papa-chibé','Bandeira','Brasão','Vermelho','Branco','Azul','Estrela','Faixa','Mangueiras','Égua','Norte'] },
+    { t: 'Arte e cultura', w: ['Cerâmica','Icoaraci','Miriti','Cuias','Biojoias','Sementes','Palha','Teatro','Museu','Literatura','Grafismo','Pintura'] }
+  ]},
+  { id: 'rondonia', caminho: ['Territórios', 'América', 'Brasil', 'Norte'], title: 'Rondônia', color: '#2E5E8E', ink: '#FFFFFF', capa: 'TREM', pages: [
+    { t: 'Cidades', w: ['Porto Velho','Ji-Paraná','Ariquemes','Vilhena','Cacoal','Rolim de Moura','Guajará-Mirim','Jaru','Pimenta Bueno','Buritis','Costa Marques'] },
+    { t: 'Pontos turísticos', w: ['Madeira-Mamoré','Três Caixas d\'Água','Príncipe da Beira','Catedral','Mercado Cultural','Guaporé','Teotônio','Locomotivas','Museu','Orla','Estação','Ponte'] },
+    { t: 'Culinária', w: ['Tambaqui','Pirarucu','Caldeirada','Tacacá','Açaí','Castanha','Café','Cacau','Farinha','Pupunha','Cupuaçu','Mandioca'] },
+    { t: 'Festas e tradições', w: ['Flor do Maracujá','Festa junina','Quadrilha','Duelo','Boi-bumbá','Festa do Divino','Carnaval','Cavalgada','Rodeio','Romaria','Procissão','Arraial'] },
+    { t: 'Natureza', w: ['Rio Madeira','Rio Guaporé','Rio Mamoré','Floresta','Cerrado','Cachoeiras','Igarapés','Castanheira','Onça','Arara','Lagos','Chuva'] },
+    { t: 'História', w: ['Rondon','Ferrovia','Telégrafo','Território','Garimpo','Seringueiros','Migrantes','Colonização','Rodovia','Ciclo da borracha','Forte','Estado'] },
+    { t: 'Povos e comunidades', w: ['Paiter Suruí','Karitiana','Uru-eu-wau-wau','Cinta Larga','Karipuna','Ribeirinhos','Quilombolas','Pescadores','Agricultores','Indígenas','Caboclos','Extrativistas'] },
+    { t: 'Música e dança', w: ['Toada','Forró','Sertanejo','Moda de viola','Sanfona','Batucada','Tambor','Brega','Coral','Banda','Maracá','Seresta'] },
+    { t: 'Símbolos e curiosidades', w: ['Rondoniense','Bandeira','Brasão','Azul','Verde','Amarelo','Branco','Estrela','Fronteira','Norte','Trilhos','Locomotiva'] },
+    { t: 'Arte e cultura', w: ['Grafismo','Cestaria','Cerâmica','Miçangas','Sementes','Madeira','Palha','Museu','Teatro','Pintura','Fotografia','Biojoias'] }
+  ]},
+  { id: 'roraima', caminho: ['Territórios', 'América', 'Brasil', 'Norte'], title: 'Roraima', color: '#8C6A2E', ink: '#FFFFFF', capa: 'MONTE', pages: [
+    { t: 'Cidades', w: ['Boa Vista','Rorainópolis','Caracaraí','Pacaraima','Mucajaí','Cantá','Bonfim','Alto Alegre','Normandia','Amajari','Iracema','Caroebe'] },
+    { t: 'Pontos turísticos', w: ['Monte Roraima','Praça das Águas','Orla Taumanan','Pedra Pintada','Lago Caracaranã','Serra do Tepequém','Garimpeiro','Ponte dos Macuxis','Parque Anauá','Catedral','Palácio','Marco'] },
+    { t: 'Culinária', w: ['Damorida','Paçoca','Caldeirada','Tambaqui','Beiju','Farinha','Buriti','Tucupi','Pimenta','Mandioca','Pirarucu','Castanha'] },
+    { t: 'Festas e tradições', w: ['Arraial','Festa junina','Quadrilha','Expoferr','Carnaval','Romaria','Procissão','Feira','Cavalgada','Rodeio','Parixara','Desfile'] },
+    { t: 'Natureza', w: ['Tepuis','Lavrado','Buritizais','Rio Branco','Rio Uraricoera','Serra','Cachoeiras','Floresta','Lagos','Savana','Tamanduá','Onça'] },
+    { t: 'História', w: ['Forte São Joaquim','Território','Garimpo','Ouro','Diamante','Fazendas','Gado','Migrantes','Fronteira','Estado','Linha do Equador','Colonização'] },
+    { t: 'Povos e comunidades', w: ['Macuxi','Wapichana','Yanomami','Taurepang','Ingarikó','Wai-wai','Ye\'kuana','Raposa','Indígenas','Caboclos','Agricultores','Pescadores'] },
+    { t: 'Música e dança', w: ['Parixara','Forró','Toada','Sertanejo','Sanfona','Viola','Maracá','Tambor','Flauta','Canto','Brega','Banda'] },
+    { t: 'Símbolos e curiosidades', w: ['Roraimense','Bandeira','Brasão','Azul','Branco','Verde','Amarelo','Vermelho','Estrela','Extremo norte','Caburaí','Fronteira'] },
+    { t: 'Arte e cultura', w: ['Cerâmica','Cestaria','Grafismo','Miçangas','Sementes','Madeira','Palha','Museu','Teatro','Pintura','Biojoias','Tecelagem'] }
+  ]},
+  { id: 'tocantins', caminho: ['Territórios', 'América', 'Brasil', 'Norte'], title: 'Tocantins', color: '#D08A2A', ink: '#1A1C2E', capa: 'CAPIM', pages: [
+    { t: 'Cidades', w: ['Palmas','Araguaína','Gurupi','Porto Nacional','Paraíso','Natividade','Taquaruçu','Dianópolis','Miracema','Mateiros','Ponte Alta','Tocantinópolis'] },
+    { t: 'Pontos turísticos', w: ['Jalapão','Fervedouros','Dunas','Formiga','Pedra Furada','Praia da Graciosa','Palácio Araguaia','Girassóis','Ilha do Bananal','Suçuapara','Lago de Palmas','Mirante'] },
+    { t: 'Culinária', w: ['Paçoca de pilão','Chambari','Peixe na telha','Arroz com pequi','Amor-perfeito','Mandioca','Farinha','Buriti','Rapadura','Galinha caipira','Pamonha','Caju'] },
+    { t: 'Festas e tradições', w: ['Festa do Divino','Cavalhada','Romaria','Temporada','Festa junina','Quadrilha','Súcia','Congada','Folia de Reis','Carnaval','Procissão','Cavalgada'] },
+    { t: 'Natureza', w: ['Cerrado','Rio Tocantins','Rio Araguaia','Capim dourado','Chapada','Veredas','Buritis','Cachoeiras','Lobo-guará','Ema','Arara','Serras'] },
+    { t: 'História', w: ['Estado mais novo','Goiás','Siqueira Campos','Ouro','Bandeirantes','Garimpo','Navegação','Coluna Prestes','Rodovia','Fazendas','Tropeiros','Colonização'] },
+    { t: 'Povos e comunidades', w: ['Javaé','Karajá','Xerente','Krahô','Apinajé','Quilombolas','Mumbuca','Ribeirinhos','Vaqueiros','Artesãs','Agricultores','Indígenas'] },
+    { t: 'Música e dança', w: ['Catira','Sussa','Forró','Sertanejo','Moda de viola','Sanfona','Tambor','Seresta','Coral','Banda','Pandeiro','Toada'] },
+    { t: 'Símbolos e curiosidades', w: ['Tocantinense','Palmense','Bandeira','Brasão','Azul','Amarelo','Branco','Sol','Caçula','Norte','Calor','Sertão'] },
+    { t: 'Arte e cultura', w: ['Biojoias','Cestaria','Bolsas','Brincos','Mandalas','Cerâmica','Palha','Madeira','Museu','Teatro','Pintura','Bordado'] }
   ]}
 ];
