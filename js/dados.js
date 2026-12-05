@@ -186,5 +186,53 @@ const MAGS = [
     { t: 'História do Brasil', w: ['Cabral','Caravela','Colônia','Império','República','Independência','Abolição','Dom Pedro','Princesa Isabel','Tiradentes','Ipiranga','Constituição'] },
     { t: 'Música brasileira', w: ['Samba','Bossa nova','Forró','Choro','MPB','Sertanejo','Axé','Frevo','Baião','Pagode','Maracatu','Carimbó'] },
     { t: 'Artesanato', w: ['Renda','Bordado','Cerâmica','Cestaria','Palha','Barro','Xilogravura','Cordel','Carranca','Capim dourado','Tear','Rede'] }
+  ]},
+  { id: 'europa', caminho: ['Territórios', 'Europa'], title: 'Europa', color: '#3D5A99', ink: '#FFFFFF', capa: 'ROMA', pages: [
+    { t: 'Países da Europa', w: ['Portugal','Espanha','França','Itália','Alemanha','Inglaterra','Irlanda','Holanda','Bélgica','Suíça','Grécia','Polônia'] },
+    { t: 'Capitais', w: ['Lisboa','Madri','Paris','Roma','Berlim','Londres','Dublin','Amsterdã','Bruxelas','Viena','Atenas','Varsóvia'] },
+    { t: 'Monumentos', w: ['Torre Eiffel','Coliseu','Torre de Belém','Sagrada Família','Partenon','Torre de Pisa','Arco do Triunfo','Louvre','Vaticano','Notre-Dame','Alhambra','Muro de Berlim'] },
+    { t: 'Comidas típicas', w: ['Pizza','Lasanha','Paella','Crepe','Fondue','Bacalhau','Pastel de nata','Salsicha','Risoto','Churros','Gulache','Queijo'] },
+    { t: 'Festas e tradições', w: ['Tomatina','Santos Populares','Feira de Natal','Máscaras','Procissão','Sardinhada','Magusto','Gôndola','Tulipas','Moinhos','Tamancos','Gaita de foles'] },
+    { t: 'Música e artes', w: ['Ópera','Fado','Flamenco','Valsa','Balé','Orquestra','Violino','Mozart','Beethoven','Picasso','Da Vinci','Van Gogh'] },
+    { t: 'Paisagens', w: ['Alpes','Fiordes','Riviera','Toscana','Algarve','Mediterrâneo','Danúbio','Tâmisa','Lagos','Castelos','Vinhedos','Geleiras'] },
+    { t: 'Esportes', w: ['Futebol','Automobilismo','Tênis','Esqui','Ciclismo','Rúgbi','Críquete','Handebol','Vôlei','Remo','Hóquei','Patinação'] },
+    { t: 'Idiomas', w: ['Português','Espanhol','Francês','Italiano','Alemão','Inglês','Grego','Holandês','Polonês','Sueco','Russo','Irlandês'] },
+    { t: 'Castelos e história', w: ['Castelo','Rei','Rainha','Cavaleiro','Armadura','Muralha','Torre','Império Romano','Navegações','Renascimento','Coroa','Trono'] }
+  ]},
+  { id: 'asia', caminho: ['Territórios', 'Ásia'], title: 'Ásia', color: '#8A3B7A', ink: '#FFFFFF', capa: 'TOQUIO', pages: [
+    { t: 'Países da Ásia', w: ['China','Japão','Índia','Coreia do Sul','Tailândia','Vietnã','Indonésia','Filipinas','Turquia','Arábia Saudita','Israel','Mongólia'] },
+    { t: 'Capitais', w: ['Pequim','Tóquio','Nova Délhi','Seul','Bancoque','Hanói','Jacarta','Manila','Ancara','Riad','Ulan Bator','Cabul'] },
+    { t: 'Monumentos e lugares', w: ['Muralha da China','Taj Mahal','Monte Fuji','Cidade Proibida','Angkor','Templo','Pagode','Petra','Burj Khalifa','Terracota','Himalaia','Mar Morto'] },
+    { t: 'Comidas típicas', w: ['Sushi','Lámen','Arroz','Caril','Rolinho','Tempurá','Chá verde','Molho de soja','Palitinhos','Homus','Missô','Tâmara'] },
+    { t: 'Festas e tradições', w: ['Ano-Novo Chinês','Dragão','Lanterna','Diwali','Holi','Origami','Quimono','Cerejeira','Leque','Caligrafia','Meditação','Ramadã'] },
+    { t: 'Animais da Ásia', w: ['Panda','Tigre','Elefante','Camelo','Orangotango','Dragão-de-komodo','Iaque','Pavão','Leopardo','Macaco','Naja','Grou'] },
+    { t: 'Idiomas e escrita', w: ['Mandarim','Japonês','Coreano','Hindi','Árabe','Hebraico','Tailandês','Turco','Vietnamita','Persa','Ideograma','Alfabeto'] },
+    { t: 'Paisagens', w: ['Everest','Gobi','Arrozal','Monções','Ilhas','Bambuzal','Ganges','Mar Cáspio','Estepe','Vulcão','Selva','Oásis'] },
+    { t: 'Artes e esportes', w: ['Caratê','Judô','Kung fu','Taekwondo','Sumô','Críquete','Ioga','Mangá','Anime','Bonsai','Teatro de sombras','Xadrez'] },
+    { t: 'Invenções', w: ['Papel','Pólvora','Bússola','Seda','Porcelana','Pipa','Chá','Macarrão','Ábaco','Xadrez','Zero','Algarismos'] }
+  ]},
+  { id: 'africa', caminho: ['Territórios', 'África'], title: 'África', color: '#C9862B', ink: '#1A1C2E', capa: 'SAFARI', pages: [
+    { t: 'Países da África', w: ['Egito','Marrocos','Nigéria','Quênia','Etiópia','África do Sul','Angola','Moçambique','Cabo Verde','Gana','Senegal','Tanzânia'] },
+    { t: 'Capitais', w: ['Cairo','Rabat','Abuja','Nairóbi','Adis Abeba','Pretória','Luanda','Maputo','Praia','Acra','Dacar','Dodoma'] },
+    { t: 'Animais da savana', w: ['Leão','Elefante','Girafa','Zebra','Rinoceronte','Hipopótamo','Guepardo','Hiena','Gnu','Avestruz','Gorila','Suricato'] },
+    { t: 'Paisagens', w: ['Saara','Savana','Kilimanjaro','Nilo','Delta','Oásis','Cataratas','Madagascar','Duna','Lago Vitória','Congo','Baobá'] },
+    { t: 'Egito antigo', w: ['Pirâmide','Faraó','Múmia','Esfinge','Hieróglifo','Papiro','Nilo','Cleópatra','Tutancâmon','Sarcófago','Escaravelho','Obelisco'] },
+    { t: 'Comidas típicas', w: ['Cuscuz','Tajine','Muamba','Funge','Calulu','Cachupa','Matapa','Falafel','Inhame','Mandioca','Banana-da-terra','Amendoim'] },
+    { t: 'Música e dança', w: ['Semba','Kizomba','Kuduro','Marrabenta','Morna','Batuque','Tambor','Djembê','Coladeira','Kora','Ritmo','Roda'] },
+    { t: 'Países de língua portuguesa', w: ['Angola','Moçambique','Cabo Verde','Guiné-Bissau','São Tomé','Príncipe','Português','Luanda','Maputo','Praia','Lusofonia','Metical'] },
+    { t: 'Arte e cultura', w: ['Máscara','Tecido','Capulana','Turbante','Colar','Miçanga','Escultura','Madeira','Cestaria','Griô','Tranças','Pintura'] },
+    { t: 'Safári', w: ['Safári','Jipe','Binóculo','Guia','Acampamento','Trilha','Fotografia','Reserva','Guarda-parque','Chapéu','Pegadas','Planície'] }
+  ]},
+  { id: 'oceania', caminho: ['Territórios', 'Oceania'], title: 'Oceania', color: '#1F8CA8', ink: '#FFFFFF', capa: 'SURFE', pages: [
+    { t: 'Países da Oceania', w: ['Austrália','Nova Zelândia','Fiji','Samoa','Tonga','Papua-Nova Guiné','Vanuatu','Tuvalu','Palau','Nauru','Kiribati','Ilhas Salomão'] },
+    { t: 'Cidades', w: ['Camberra','Sydney','Melbourne','Perth','Brisbane','Adelaide','Darwin','Hobart','Wellington','Auckland','Suva','Apia'] },
+    { t: 'Animais da Oceania', w: ['Canguru','Coala','Ornitorrinco','Emu','Vombate','Equidna','Dingo','Quivi','Casuar','Crocodilo','Valabi','Cacatua'] },
+    { t: 'Paisagens', w: ['Barreira de Coral','Deserto','Uluru','Fiordes','Vulcão','Atol','Laguna','Praia','Floresta','Gêiser','Ilhas','Montanhas'] },
+    { t: 'Povos e culturas', w: ['Aborígenes','Maori','Haka','Didjeridu','Bumerangue','Tatuagem','Canoa','Polinésia','Melanésia','Micronésia','Pintura rupestre','Navegadores'] },
+    { t: 'Mar e esportes', w: ['Surfe','Mergulho','Vela','Remo','Rúgbi','Críquete','Natação','Prancha','Onda','Tubarão','Recife','Iate'] },
+    { t: 'Ilhas do Pacífico', w: ['Taiti','Havaí','Ilha de Páscoa','Bora Bora','Tasmânia','Nova Caledônia','Guam','Coqueiro','Palmeira','Areia branca','Lagoa','Cabana'] },
+    { t: 'Comidas típicas', w: ['Pavlova','Torta de carne','Churrasco','Frutos do mar','Quiuí','Coco','Inhame','Taro','Abacaxi','Peixe','Batata-doce','Hangi'] },
+    { t: 'Natureza e clima', w: ['Verão','Inverno','Seca','Monção','Ciclone','Maré','Coral','Algas','Cruzeiro do Sul','Eucalipto','Acácia','Samambaia'] },
+    { t: 'Lugares famosos', w: ['Ópera de Sydney','Ponte','Moais','Farol','Parlamento','Museu','Catedral','Jardim Botânico','Aquário','Zoológico','Cais','Mirante'] }
   ]}
 ];
